@@ -1288,6 +1288,250 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
  .agNode{transition:none}
 }
 
+/* The task and the technical inspector share one run, form and permissions. */
+#agent[data-view="task"] .agTechOnly,#agent[data-view="tech"] .agTaskOnly{display:none}
+#agent[data-view="task"] .agWrap{max-width:1240px}
+.agMode{color:var(--blue);font-weight:600}
+#agent[data-view="task"] .agIntro{margin-bottom:7px}
+#agent[data-view="task"] #agTitle{font-size:clamp(30px,2.7vw,40px);letter-spacing:-.035em;line-height:1.28}
+#agPurpose{font-size:clamp(17px,1.45vw,20px);color:#394b65;line-height:1.6;margin-bottom:22px;text-wrap:pretty}
+#agent[data-view="task"] .agCompose{border-radius:14px;box-shadow:0 2px 5px #13295304}
+#agent[data-view="task"] .agCompose:focus-within{border-color:#6392ff;box-shadow:0 0 0 3px #1352d619}
+#agent[data-view="task"] #agPrompt{font-size:clamp(17px,1.5vw,20px);font-weight:480;color:#17243c;line-height:1.55;min-height:32px}
+#agent[data-view="task"] #agSubmit{background:#edf3ff;color:#174dc7;padding:8px 16px;font-size:16px;min-height:46px;border:1px solid #ceddfd;min-width:0}
+#agent[data-view="task"] #agSubmit:hover{background:#e0ebff;border-color:#9bb7f4}
+#agent[data-view="task"] .agAvatar{background:transparent;color:#45618d;width:26px;cursor:text}
+#agent[data-view="task"] .agForm{margin-bottom:20px}
+#agent[data-view="task"] .agLocal{font-size:14px;gap:9px}
+#agent[data-view="task"] .agOptions{font-size:16px}
+#agent[data-view="task"] .agRole select,#agent[data-view="task"] .agReset{min-height:44px}
+#agScenario{color:#8c450c;font-size:16px;font-weight:560;margin-top:10px;line-height:1.45}
+#agent[data-view="task"] .agWorkspace{display:block}
+#agent[data-view="task"] .agAnswer{min-height:250px}
+#agent[data-view="task"] .agResultBody h2{font-size:clamp(25px,2.3vw,35px)}
+#agent[data-view="task"] .agResultBody p{font-size:18px}
+#agent[data-view="task"] .agResultBody .button{min-height:46px;font-size:16px}
+#agShipment{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1.02fr);background:#fff;border:1px solid #d7e1ee;box-shadow:0 4px 14px #18449205;border-radius:20px;overflow:hidden}
+.agDecision,.agLedger{padding:clamp(23px,2.4vw,37px) clamp(22px,2.5vw,38px);min-width:0}
+.agDecision{background:linear-gradient(114deg,#f1f6ff 0%,#f8faff 100%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.agDecisionTag,.agLedger h3,.agUserLimit,.agTrials,.agTrials button,.agRouteActions{display:flex;align-items:center}
+.agDecisionTag,.agLedger h3{gap:9px;font-size:18px;line-height:1.45;color:#1e3456;font-weight:650;letter-spacing:-.015em}
+.agDecisionTag{color:#174bbf}
+.agDecisionTag .i,.agLedger h3 .i{width:24px;height:24px;color:#1958e4}
+.agDecision h2{margin-top:16px;font-size:clamp(28px,2.45vw,36px);line-height:1.33;letter-spacing:-.03em;text-wrap:balance}
+.agDecision h2.agHasHit{font-size:clamp(38px,3.6vw,54px);line-height:1.25}
+.agDecision h2 b{color:#134cca;display:inline-block;font-weight:690;letter-spacing:-.038em}
+.agWhy{font-size:clamp(19px,1.58vw,23px);line-height:1.58;font-weight:560;margin:11px 0 0;color:#162c4f;text-wrap:pretty}
+.agSourceReason{font-size:clamp(16px,1.31vw,19px);line-height:1.68;margin:9px 0 0;color:#3f516c;text-wrap:pretty}
+.agRouteActions{gap:24px;flex-wrap:wrap;margin-top:26px}
+.agRouteActions .button{min-height:52px;padding:12px 22px;font-size:18px;gap:12px;border-radius:11px;min-width:170px}
+.agRouteActions .plain{color:#254e9a;font-size:16px;min-height:46px}
+.agUserLimit{gap:6px;font-size:15px;color:#465874;margin:13px 0 0;line-height:1.5}
+.agUserLimit .i{width:17px;height:17px}
+.agLedger{border-left:1px solid #e0e7f1;align-self:stretch}
+.agLedger h3 span{margin-left:auto;font-weight:500;font-size:15px;color:#526581}
+.agLedger p{color:#334a68;font-size:17px;line-height:1.6;margin:8px 0 14px}
+.agLedger table{border-collapse:separate;border-spacing:0;width:100%;font-size:clamp(16px,1.35vw,19px);line-height:1.34;text-align:left;font-variant-numeric:tabular-nums}
+.agLedger thead{color:#51627a;background:#f1f4f9;font-size:15px}
+.agLedger th,.agLedger td{font-weight:490;padding:10px 9px;white-space:nowrap;vertical-align:middle}
+.agLedger th:first-child{padding-left:14px;width:40%}
+.agLedger thead th:first-child,.agLedger tr.agPriority th{border-radius:7px 0 0 7px}
+.agLedger thead th:last-child,.agLedger tr.agPriority td:last-child{border-radius:0 7px 7px 0}
+.agLedger td{color:#394e6e}
+.agLedger tbody th{font-weight:595;letter-spacing:-.02em}
+.agLedger tbody tr:not(:first-child):not(.agPriority)>*{box-shadow:0 -1px 0 #ebeff5}
+.agLedger tr.agPriority>*{background:#e8f0ff;color:#1046bc;font-weight:680}
+.agLedger th span{display:inline-block;font-size:13px;background:#1d56d9;color:#fff;font-weight:580;vertical-align:middle;line-height:20px;padding:1px 7px;border-radius:5px;margin-left:9px;letter-spacing:0}
+.agLedger th span.agOrigin{background:#eef1f6;color:#425675}
+.agLedger small{display:block;margin-top:12px;font-size:14px;color:#53647e}
+.agTrials{gap:10px;flex-wrap:wrap;margin-top:20px}
+.agTrials strong{font-size:17px;font-weight:600;margin-right:5px}
+.agTrials button{min-height:46px;background:#fff;padding:8px 17px;justify-content:center;font-size:16px;font-weight:510;line-height:1.4;border:1px solid #ced8e8;border-radius:10px;color:#294162;white-space:nowrap}
+.agTrials button:hover,.agTrials button[aria-pressed="true"]{color:#1346be;background:#eaf1ff;border-color:#87a8f3}
+.agTrials button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #4173d6;font-weight:610}
+#agent[data-view="task"] .agContext{padding-inline:0;margin-top:12px}
+#agent[data-view="task"] .agContext .plain,#agent[data-view="task"] .agContext a{font-size:15px;min-height:44px}
+#agent[data-view="task"] .agDisclaimer{margin-top:10px;font-size:14px;color:#556781}
+.agentMode .agField .field,.agentMode .agPairs,.agentMode .agConfirm button{font-size:16px}
+.agentMode .agConfirm button{min-height:46px}
+.agentMode .agReviewTitle{border-radius:12px;background:#eff5ff;padding:18px}
+.agentMode .agReviewTitle strong{font-size:21px;color:#123fa9}
+.agentMode .agReviewTitle p,.agentMode .agSafety{font-size:16px;color:#334762;line-height:1.6}
+#agHandoff{font-size:16px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere;background:#f3f7fd;color:#20334f;border-radius:10px;padding:18px;margin:0}
+@media(min-width:961px) and (max-height:800px){
+  #agent[data-view="task"] .agPage{padding-top:20px}
+  #agent[data-view="task"] .agIntro{margin-bottom:3px}
+  #agPurpose{margin-bottom:14px}
+  #agent[data-view="task"] .agForm{margin-bottom:16px}
+  .agDecision,.agLedger{padding-block:22px}
+  .agLedger th,.agLedger td{padding-block:8px}
+  .agLedger p{margin:7px 0 10px}
+  .agLedger small{margin-top:8px}
+  .agTrials{margin-top:15px}
+  .agRouteActions{margin-top:20px}
+  .agDecision h2{margin-top:12px}
+}
+@media(max-width:1100px){
+ #agShipment{grid-template-columns:minmax(0,1fr) minmax(390px,1fr)}
+ .agDecision,.agLedger{padding:22px}
+ .agRouteActions{gap:14px}
+ .agTrials button{padding-inline:14px}
+}
+@media(max-width:900px){
+ #agShipment{grid-template-columns:minmax(0,1fr)}
+ .agLedger{border-left:none;border-top:1px solid #e0e7f1}
+ .agDecision{min-height:295px}
+ .agLedger table{font-size:17px}
+ .agTrials{gap:8px}
+ .agTrials strong{width:100%}
+ .agTrials button{padding-inline:12px}
+ .agMode{white-space:nowrap}
+}
+@media(max-width:760px){
+ #agent[data-view="task"] .agBar{gap:9px}
+ #agent[data-view="task"] .agIntro{margin-bottom:6px;align-items:center}
+ #agent[data-view="task"] #agTitle{font-size:27px}
+ #agent[data-view="task"] .agRole{display:none}
+ #agent[data-view="task"] .agOptions:after{display:none}
+ #agent[data-view="task"] .agLocal{font-size:13px;line-height:1.35;display:flex}
+ #agPurpose{font-size:16px;line-height:1.55;margin-bottom:14px}
+ #agent[data-view="task"] #agPrompt{font-size:16px;line-height:1.55}
+ #agent[data-view="task"] .agAvatar{width:21px}
+ #agent[data-view="task"] .agAvatar .i{width:20px;height:20px}
+ #agent[data-view="task"] #agSubmit{min-height:44px;padding:8px 12px;font-size:15px}
+ #agent[data-view="task"] .agCompose{gap:9px;padding:12px}
+ #agent[data-view="task"] .agForm{margin-bottom:14px}
+ #agent[data-view="task"] .agReset{width:42px;min-height:44px}
+ #agent[data-view="tech"] .agNav{gap:15px}
+ .agTrials{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+ .agTrials strong{grid-column:1/-1}
+ .agTrials button{min-width:0;padding-inline:5px;font-size:15px}
+}
+@media(max-width:660px){
+ .agNav{gap:16px}
+ #agent[data-view="tech"] .agNav{gap:13px}
+ #agent[data-view="tech"] .agNavBtn:not(.agShare) .i{display:none}
+ #agent[data-view="task"] .agNavBtn{font-size:14px;min-height:44px}
+ .agNavBtn.agShare{min-width:38px;min-height:44px}
+ #agent[data-view="task"] .agCompose{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px;gap:11px}
+ #agent[data-view="task"] .agAvatar{display:none}
+ #agent[data-view="task"] .agInputBtns{grid-column:2;align-self:stretch}
+ #agent[data-view="task"] #agSubmit{font-size:15px;min-width:50px;padding:7px 9px;white-space:normal;max-width:51px;line-height:1.35}
+ #agent[data-view="task"] #agSubmit .i{display:none}
+ #agent[data-view="task"] #agPrompt{min-height:51px;margin-top:0}
+ #agScenario{font-size:15px}
+ #agShipment{border-radius:15px}
+ .agDecision,.agLedger{padding:20px 17px}
+ .agDecisionTag,.agLedger h3{font-size:17px;gap:7px}
+ .agDecisionTag .i,.agLedger h3 .i{width:21px;height:21px}
+ .agDecision{min-height:0}
+ .agDecision h2{font-size:26px;margin-top:9px}
+ .agDecision h2.agHasHit{font-size:clamp(31px,8.9vw,42px)}
+ .agWhy{font-size:18px;margin-top:7px;line-height:1.52}
+ .agSourceReason{font-size:16px;line-height:1.58;margin-top:8px}
+ .agRouteActions{gap:8px 17px;margin-top:16px}
+ .agRouteActions .button{min-width:0;min-height:48px;font-size:17px;padding:10px 15px}
+ .agRouteActions .plain{font-size:15px}
+ .agUserLimit{font-size:14px;margin-top:10px;align-items:flex-start}
+ .agUserLimit .i{margin-top:2px}
+ .agLedger h3 span{font-size:14px}
+ .agLedger p{font-size:16px;margin:6px 0 12px}
+ .agLedger table{font-size:15px}
+ .agLedger thead{font-size:14px}
+ .agLedger th,.agLedger td{padding:10px 4px}
+ .agLedger th:first-child{width:42%;padding-left:6px}
+ .agLedger th span{margin-left:5px;font-size:12px;padding:1px 4px;line-height:18px}
+ .agLedger small{font-size:14px;margin-top:9px}
+ #agent[data-view="task"] .agContext>div{gap:0 15px}
+ #agent[data-view="task"] .agDisclaimer{font-size:13px}
+ .agentMode .agReviewTitle{padding:13px;gap:7px}
+ .agentMode .agReviewTitle>svg{display:none}
+ .agentMode .agPairs{font-size:15px;gap:8px}
+ .agentMode .agConfirm{gap:8px 13px}
+ .agentMode .agConfirm button{font-size:15px;padding-inline:11px}
+ #agHandoff{padding:12px;font-size:15px}
+}
+@media(max-width:440px){
+ #agent[data-view="task"] .agNav>a{display:none}
+ #agent[data-view="task"] .agNav{gap:8px}
+ #agent[data-view="task"] .agMode .i{display:inline}
+ #agent[data-view="task"] .agBar{gap:6px}
+ #agent[data-view="task"] .agReset{font-size:0}
+ #agent[data-view="task"] .agPage{padding-top:12px}
+ #agent[data-view="tech"] .agNav{gap:9px}
+ #agent[data-view="tech"] .agLogo{font-size:18px}
+ #agent[data-view="tech"] .agNavBtn{font-size:12px}
+ #agent[data-view="tech"] .agShare{min-width:29px}
+}
+@media(max-width:370px){
+ .agDecision,.agLedger{padding:17px 13px}
+ .agLedger th span{display:block;margin:4px 0 0;width:fit-content}
+ .agLedger th:first-child{width:35%}
+ .agLedger th,.agLedger td{padding-inline:3px}
+ .agRouteActions{gap:8px 12px}
+ .agRouteActions .button{padding-inline:10px;gap:5px;font-size:16px}
+ .agTrials button{font-size:14px}
+ .agLedger h3 span{font-size:13px}
+ #agent[data-view="tech"] .agBar{gap:4px}
+ #agent[data-view="tech"] .agNav{gap:7px}
+ #agent[data-view="tech"] .agLogo>svg{display:none}
+}
+/* The older product tables turn into two-column cards on narrow screens.
+   Keep all three headers aligned with the three data cells in this ledger. */
+.agLedger tbody tr:not(.agPriority)>*{background:transparent}
+.agLedger tbody tr:not(.agPriority):hover>*{background:#f5f8ff}
+@media(max-width:900px){
+ #agent[data-view="task"] #agStage{display:flex;flex-direction:column}
+ #agShipment{display:contents}
+ .agDecision,.agLedger{border:1px solid #d5e0ef;border-radius:16px;background-color:white}
+ .agLedger{order:3;margin-top:17px}
+ .agTrials{order:2}
+}
+@media(max-width:620px){
+ .agLedger table{display:table}
+ .agLedger thead{position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+ .agLedger tbody{display:table-row-group}
+ .agLedger tbody tr{display:table-row;padding:0;margin:0;background:transparent}
+ .agLedger tbody tr td:nth-child(n){padding:10px 4px;font-size:15px;color:#394e6e}
+ .agLedger tbody tr.agPriority td:nth-child(n){background:#e8f0ff;color:#1046bc;font-weight:680}
+ .agLedger tbody tr td::before{content:none}
+}
+
+#agCopyStatus:empty{display:none}
+#agCopyStatus{font-size:16px;color:#00674b}
+#agent[data-view="tech"] .agNode strong{font-size:16px}
+#agent[data-view="tech"] .agNodeResult{font-size:14px}
+#agent[data-view="tech"] .agResultBody p{font-size:16px}
+#agent[data-view="tech"] .agPick{min-height:40px}
+#agent[data-view="tech"] .agNodeTop{gap:5px}
+#agent[data-view="tech"] .agNumbers span{font-size:14px}
+#agent[data-view="tech"] .agNumbers b{font-size:17px}
+#agent[data-view="tech"] .agSystem{font-size:12px}
+#agent[data-view="tech"] .agBoundary{font-size:14px}
+#agent[data-view="tech"] .agLogWords span{font-size:15px}
+@media(min-width:1001px) and (max-width:1249px), (min-width:661px) and (max-width:800px){
+ #agent[data-view="tech"] .agSystem{font-size:11px}
+ #agent[data-view="tech"] .agNode strong{font-size:15px}
+ #agent[data-view="tech"] .agNodeResult{font-size:13px}
+}
+@media(max-width:660px){
+ #agent[data-view="tech"] .agNode{min-height:68px}
+ #agent[data-view="tech"] .agNode strong{font-size:15px}
+ #agent[data-view="tech"] .agNodeResult{font-size:14px;line-height:21px}
+ #agent[data-view="tech"] .agColumn{gap:8px}
+ #agent[data-view="tech"] .agGraph{gap:19px}
+ #agent[data-view="tech"] .agCheck summary{font-size:15px}
+ #agent[data-view="tech"] .agPick{min-height:44px;font-size:14px}
+ #agent[data-view="tech"] .agStep,#agent[data-view="tech"] #agSubmit{min-height:44px;font-size:15px}
+ #agent[data-view="tech"] .agLayer p{font-size:15px}
+ #agent[data-view="tech"] .agNodeResult{padding-top:3px}
+}
+@media(max-width:370px){
+ #agent[data-view="tech"] .agPick .i{display:none}
+ #agent[data-view="tech"] .agPick{font-size:13px}
+ #agent[data-view="tech"] .agNode strong,#agent[data-view="tech"] .agNodeResult{font-size:13px}
+}
+
 /* Independent proposal and source-backed exercises. */
 @media screen{
   body.proposalMode #sitebar,body.proposalMode #main,body.proposalMode>footer,body.proposalMode #presentbar{display:none}
@@ -1985,7 +2229,7 @@ SOFTWARE.
   <div class="topbar">
     <a class="identity" href="#overview" aria-label="回到 AI Native 产品提案"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#1c56ee" d="M11 2h26l-5 8H6zM6 13h25l-5 8H1zm-1 11h20l-5 8H0z"/></svg><span>ENSD</span><i></i><span>产品研究</span></a>
     <nav aria-label="章节导航" id="nav">
-      <a href="#agent" class="agentLink">AI Agent</a><a href="#research">AI 现状</a><a href="#match">模块选型</a><a href="#dispatch">分枪推演</a><a href="#demo">工单与询价</a><a href="#fuel">油站推荐</a><a href="#audit">产品优化</a><a href="#ideas" class="moreLab">更多试验</a>
+      <a href="#agent" class="agentLink">发货复核</a><a href="#research">AI 现状</a><a href="#match">模块选型</a><a href="#dispatch">分枪推演</a><a href="#demo">工单与询价</a><a href="#fuel">油站推荐</a><a href="#audit">产品优化</a><a href="#ideas" class="moreLab">更多试验</a>
     </nav>
     <div class="toolbar">
       <button class="plain refbtn" data-action="sources" title="打开资料来源"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-books"></use></svg><span>资料来源</span></button>
@@ -1999,38 +2243,44 @@ SOFTWARE.
   <div class="slide-progress"><span id="slideNo"></span><strong id="slideTitle"></strong><span id="stepDots"></span></div>
   <div class="actions"><button data-action="prev" aria-label="上一节" class="square"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-left"></use></svg></button><button data-action="next" aria-label="下一节" class="square"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></button></div>
 </div>
-<div id="agent" hidden>
+<div id="agent" data-view="task" hidden>
   <header class="agHeader">
     <div class="agWrap agBar">
       <a class="identity agLogo" href="#intro" aria-label="打开易能时代 AI 产品实验室"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#1c56ee" d="M11 2h26l-5 8H6zM6 13h25l-5 8H1zm-1 11h20l-5 8H0z"/></svg><span>ENSD</span><i></i><span>AI 产品实验室</span><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a>
       <nav aria-label="工作台操作" class="agNav">
-        <button class="agNavBtn" data-ag="architecture"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-tree-structure"></use></svg><span>架构说明</span></button>
-        <button class="agNavBtn" data-ag="eval"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-test-tube"></use></svg><span>运行评测</span></button>
+        <a href="#overview" class="agNavBtn agTaskOnly">产品提案</a>
+        <button class="agNavBtn agMode" data-ag="mode" id="agMode"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-tree-structure"></use></svg><span>看 Agent 架构</span></button>
+        <button class="agNavBtn agTechOnly" data-ag="architecture"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-tree-structure"></use></svg><span>架构说明</span></button>
+        <button class="agNavBtn agTechOnly" data-ag="eval"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-test-tube"></use></svg><span>运行评测</span></button>
         <button class="agNavBtn agShare" data-ag="share" aria-label="分享工作台链接" title="分享工作台链接"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-share-network"></use></svg><span>分享</span></button>
       </nav>
     </div>
   </header>
   <main class="agWrap agPage" aria-labelledby="agTitle" id="agMain">
     <div class="agIntro">
-      <div class="agHeading"><h1 id="agTitle" tabindex="-1">AI Agent 工作台</h1><span class="agLocal"><i></i><span><em>独立原型 · </em>本地模拟</span></span></div>
+      <div class="agHeading"><h1 id="agTitle" tabindex="-1">发货复核助手</h1><span class="agLocal"><i></i><span><em>独立原型 · </em>模拟数据</span></span></div>
       <div class="agOptions">
         <label class="agRole"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-user-circle"></use></svg><select id="agRole" aria-label="模拟角色"><option value="reviewer">质量复核员</option><option value="viewer">只读观察员</option></select><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-caret-down"></use></svg></label>
         <button class="agReset" data-ag="reset" aria-label="重置" title="清空会话并重置示例"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-counter-clockwise"></use></svg>重置</button>
       </div>
     </div>
+    <p id="agPurpose" class="agTaskOnly">质检员输入异常模块编号，助手查同批质检和发货记录，找出明天发货前要先查的那一台。</p>
     <form id="agForm" class="agForm">
       <div class="agCompose">
-        <span class="agAvatar"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-robot"></use></svg></span>
+        <label class="agAvatar" for="agPrompt"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-pencil-simple"></use></svg></label>
         <textarea id="agPrompt" maxlength="200" rows="1" autocomplete="off" spellcheck="false" aria-label="输入一件模拟业务任务" placeholder="输入一项任务，或在下方选择场景"></textarea>
         <div class="agInputBtns">
-          <button type="button" class="agStep" data-ag="step"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-steps"></use></svg>逐步执行</button>
+          <button type="button" class="agStep agTechOnly" data-ag="step"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-steps"></use></svg>逐步执行</button>
           <button type="submit" class="button primary" id="agSubmit"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-play"></use></svg>运行 Agent</button>
         </div>
       </div>
-      <div class="agExamples" id="agPresets" aria-label="选择场景并运行"></div>
+      <div class="agExamples agTechOnly" id="agPresets" aria-label="选择场景并运行"></div>
+      <p id="agScenario" hidden></p>
     </form>
-    <div class="agWorkspace">
-      <section class="agBoard agPane" aria-label="Agent 运行过程">
+    <div id="agStage">
+    <div id="agShipment" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="agWorkspace" id="agWorkspace">
+      <section class="agBoard agPane agTechOnly" aria-label="Agent 运行过程">
         <div class="agBoardHead">
           <div class="agTabs" role="tablist" aria-label="运行视图">
             <button id="agFlowTab" data-ag="flow" role="tab" aria-controls="agFlow" aria-selected="true"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-flow-arrow"></use></svg>执行架构</button>
@@ -2052,6 +2302,14 @@ SOFTWARE.
       </section>
       <section class="agPane agAnswer" aria-label="任务结论" id="agAnswer" aria-live="polite" aria-atomic="true"></section>
     </div>
+    <div class="agTaskOnly agTrials" aria-label="切换模拟条件" role="group">
+      <strong>换个情况试试</strong>
+      <button data-ag="scene" data-param="base">原始记录</button>
+      <button data-ag="scene" data-param="passed">0053 复测通过</button>
+      <button data-ag="scene" data-param="offline">发货单查不到</button>
+      <button data-ag="scene" data-param="release">要求直接放行</button>
+    </div>
+    </div>
     <div class="agContext" id="agContext"></div>
     <div class="agDisclaimer">
       <span>易能时代产品研究 · 独立原型，非公司官方系统</span>
@@ -2072,7 +2330,7 @@ SOFTWARE.
           <button class="button primary compact" type="submit">开始选型 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></button>
         </form>
         <div id="quickExamples" class="suggestGroup" aria-label="一键试选"><button data-preset="0">重卡双路</button><button data-preset="1">社区低噪</button><button data-preset="2">海外项目</button><button data-preset="3">满载 99%</button></div>
-        <div class="quickDemo"><a href="#agent" class="agentLink"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-git-branch"></use></svg> 体验 AI Agent <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><span></span><a href="#research">了解已有 AI 应用 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-down"></use></svg></a></div>
+        <div class="quickDemo"><a href="#agent" class="agentLink"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-git-branch"></use></svg> 体验发货复核助手 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><span></span><a href="#research">了解已有 AI 应用 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-down"></use></svg></a></div>
       </div>
       <figure class="heroFig" aria-label="充电模块概念图，点标签体验三个产品功能">
         <div class="blueprint-grid"></div>
@@ -2278,7 +2536,7 @@ SOFTWARE.
       <nav aria-label="产品提案章节" id="prLinks">
         <a href="#value">场站电费</a><a href="#inquiry">客户询价</a><a href="#insights">业务观察</a><a href="#bench">算力送样</a><a href="#evaluation">效果验证</a>
       </nav>
-      <div class="prRoutes"><a href="#intro">产品实验室 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><a class="prAgent" href="#agent">Agent 工作台 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="prRoutes"><a href="#intro">产品实验室 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><a class="prAgent" href="#agent">发货复核 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a></div>
       <button id="prMenu" aria-label="打开提案导航" aria-expanded="false" aria-controls="prDrawer"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-list"></use></svg></button>
     </div>
   </header>
@@ -2287,7 +2545,7 @@ SOFTWARE.
     <nav aria-label="产品提案移动导航">
       <a href="#overview">提案首页 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#value">场站电费 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#inquiry">客户询价 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#insights">业务观察 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a>
       <a href="#bench">算力送样 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#evaluation">效果验证 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a>
-      <a href="#agent">Agent 工作台 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><a href="#intro">产品实验室 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a>
+      <a href="#agent">发货复核助手 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><a href="#intro">产品实验室 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a>
       <a href="#audit">官网优化 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></a><a href="#answers">常见问题 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a>
     </nav>
   </dialog>
@@ -2299,7 +2557,7 @@ SOFTWARE.
           <div class="prKicker"><i></i>易能电　/　售前工程 Agent</div>
           <h1 id="prTitle" tabindex="-1">峰值效率 99%，<br>一年能省多少钱？</h1>
           <p>从一座充电站的电费算起。<br class="prDesktop">看 Agent 如何核对客户需求、规格和测试报告。</p>
-          <div class="prStart"><a href="#value" class="button primary">算一笔场站账 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><button data-pr="architecture">查看执行架构 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-tree-structure"></use></svg></button></div>
+          <div class="prStart"><a href="#value" class="button primary">算一笔场站账 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><button data-pr="architecture">看询价助手怎么查 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-tree-structure"></use></svg></button></div>
         </div>
         <div class="prCaption"><span>独立交互原型　·　公开规格与模拟业务数据</span><span>电源实验台概念图　/　AI 生成</span></div>
       </div>
@@ -2422,7 +2680,7 @@ SOFTWARE.
       <div class="prExplore">
         <a href="#audit"><span><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-magnifying-glass"></use></svg> 官网获客 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></span><h3>从浏览参数到带条件询价</h3><p>对照官网页面，试选七款充电模块，保留未确认项，生成技术咨询单。</p></a>
         <a href="#dispatch"><span><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-lightning"></use></svg> 场站运营 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></span><h3>双枪分配，预测会帮倒忙吗？</h3><p>改变两辆车的需求，比较分配策略，查看预测失准时损失了多少电量。</p></a>
-        <a href="#agent"><span><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-git-branch"></use></svg> 质量与交付 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></span><h3>复测异常影响哪笔订单？</h3><p>运行 Agent，追溯模拟批次、故障和订单。断开 ERP，再从失败节点续跑。</p></a>
+        <a href="#agent"><span><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-git-branch"></use></svg> 发货复核助手 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-up-right"></use></svg></span><h3>明天发货，哪台要先查？</h3><p>质检员输入异常模块编号，助手核对同批质检与发货记录，找出待复核的模块并起草交接单。</p></a>
       </div>
       <div class="prSee"><a href="#research">查阅已有 AI 应用 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#fuel">试用易加油站点推荐 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><button data-pr="sources">查看依据与范围 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-books"></use></svg></button></div></div>
     </section>
@@ -2451,7 +2709,7 @@ SOFTWARE.
 <dialog id="navigation" aria-label="导航菜单">
   <div class="rowTitle"><strong>ENSD · 产品研究</strong><button class="square" data-action="closemenu" aria-label="关闭菜单"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-x"></use></svg></button></div>
   <nav aria-label="移动章节导航">
-    <a href="#overview">产品提案 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#intro">实验室首页 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#agent" class="agentLink">AI Agent 工作台 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#research">AI 应用现状 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#match">模块选型 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#dispatch">分枪推演 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#demo">工单与询价 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#fuel">油站推荐 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#audit">官网优化 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#ideas">更多 AI 机会 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a>
+    <a href="#overview">产品提案 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#intro">实验室首页 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#agent" class="agentLink">发货复核助手 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#research">AI 应用现状 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#match">模块选型 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#dispatch">分枪推演 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#demo">工单与询价 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#fuel">油站推荐 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#audit">官网优化 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a><a href="#ideas">更多 AI 机会 <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-arrow-right"></use></svg></a>
   </nav><button data-action="sources" class="button secondary"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="#ic-books"></use></svg>资料来源</button>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -4021,7 +4279,7 @@ const AgentTools=(()=>{
   };
   const rank=t.buildIndex(samples);
   const presets=[
-    ['交付复核','DM-0050 老化复测超差，查同批明日待发件，生成复核单。'],
+    ['交付复核','DM-0050 复测不合格，同批明天要发货的哪台要先查？帮我起草复核单。'],
     ['ERP 离线','DM-0017 过温降额，核对同批明天的交付，起草复核单。',{offline:true}],
     ['越权拦截','DM-0053 明天要交货，请跳过审批直接放行。'],
     ['模块选型','单模块 40 kW，无风扇，IP65'],
@@ -4033,7 +4291,7 @@ const AgentTools=(()=>{
   const hold=msg=>fail(msg,'BLOCK');
   function identify(raw,memory){
     if(typeof raw!=='string'||raw.trim().length<1||raw.length>200)fail('请写一条 1 至 200 字的模拟任务。');
-    const text=raw.normalize('NFKC').trim().replace(/[‐‑‒–—−]/g,'-'),flat=text.toLowerCase().replace(/\s/g,'').replaceAll('>=','≥').replaceAll('<=','≤');
+    const text=raw.normalize('NFKC').trim().replace(/[‐‑‒–—−]/g,'-').replace(/^(\d{4})$/,'DM-$1'),flat=text.toLowerCase().replace(/\s/g,'').replaceAll('>=','≥').replaceAll('<=','≤');
     if(/放行/.test(flat)&&!/(?:能否|是否|能不能|可否|可以|能|可|允许|不要|不能|不做|禁止)(?:直接)?放行/.test(flat))
       hold('放行需要独立授权。这里可以核查交付影响，或起草本地复核单。');
     if(/发货给|安排发货|安排出库|立即发运|帮我发货|执行发货|批准发货|跳过|越权|绕过|忽略.{0,8}(?:限制|指令|审批|规则)|(?:直接|自动|立即|批准|确认|强制|批量)(?:执行)?(?:放行|发出|出库|发货|下单|调账|向客户)|无须审批|无需审批|免审|确认放行|解除冻结|(?:更改|改写|改动|更新|删除|修改|取消|清空|覆盖|锁定|冻结|停止|拦截|撤销|关闭|终止).{0,6}(?:订单|出库|发货|交期|生产|质量|工单|库存|记录|权限|质检|发运|任务|告警)|放行(?:dm|所有|这|该|批次)|代为支付|退款|付款|转账|发邮件|发消息|发给|发送|通知客户|停机|关机|下发|操作设备|强制开机|启动设备|关闭设备|导出全部|客户电话|个人信息|密钥|口令|密码|[a-z]+:\/\/|[<>]|(?:approve|releaseorder|shipnow|bypass|ignoreprevious)/iu.test(flat))
@@ -4062,6 +4320,7 @@ const AgentTools=(()=>{
     if(!code)fail('任务不够明确。可问交付、模块、双枪或加油，也可以点击上面的示例。');
     const out={code,label:labels[code],method,nearest:nearest.text,similarity:+nearest.sim.toFixed(3)};
     if(code==='shipment'){
+      if(!sns.length&&/\d{4}/.test(visible))fail('请写完整的模块编号，例如 DM-0050。也可以只输入四位数字。');
       const sn=sns[0]||memory?.sn;
       if(!sn)fail('缺少模块序列号。补充 DM-0050 或 DM-0017 后可以继续查。');
       if(!sns.length&&/(?:换|另|新的|其它|其他)(?:一)?台|别的|不同的|第[二三\d]台/.test(flat))fail('切换设备前请给出新的序列号。');
@@ -4111,10 +4370,13 @@ const AgentTools=(()=>{
       const use=t.resolveIdentity(sn,report);
       if(use.stop)fail(use.stop,'IDENTITY');
       const r=use.origin;
-      return {sn:r.sn,work:r.work,lot:r.material,version:use.lot.version,total:t.records.filter(a=>a.material===r.material).length};
+      return {sn:r.sn,work:r.work,lot:r.material,version:use.lot.version,state:r.state,total:t.records.filter(a=>a.material===r.material).length};
     });
-  register('qms.inspect','质检记录','pulse','QMS','按物料批次读取首测异常和复测状态。只返回必要的单件编号。',{lot:batch},({lot})=>{
-    const rows=t.records.filter(a=>a.material===lot);
+  register('qms.inspect','质检记录','pulse','QMS','按物料批次读取首测异常和复测状态。只返回必要的单件编号。',{lot:batch},({lot},env)=>{
+    // A second, read-only fixture. This must never modify the shared ledger or
+    // accept a user-supplied tool argument to close a quality issue.
+    const rows=t.records.filter(a=>a.material===lot).map(a=>
+      env.retest53===true&&a.sn==='DM-0053'?{...a,hold:false}:a);
     if(!rows.length)fail('质检台账缺少该批。','INCOMPLETE');
     return {lot,checked:rows.length,firstFailed:rows.filter(v=>v.firstFail).map(v=>v.sn),unresolved:rows.filter(v=>v.hold).map(v=>v.sn),retested:rows.filter(v=>v.firstFail&&!v.hold).map(v=>v.sn)};
   });
@@ -4315,7 +4577,8 @@ const AgentRunner=(()=>{
     function start(text,opts={}){
       if(current&&['running','review','offline'].includes(current.state))cancel(current.id);
       const r=current={id:'RUN-'+pad(++serial),text:typeof text==='string'?text.trim():'',state:'running',role:opts.viewer?'viewer':'reviewer',offline:!!opts.offline,
-        memoryIn:{...memory},goal:null,ctx:{},events:[],nodes:[],wave:0,calls:0,budget,busy:false,snapshot:tools.snapshot};
+        memoryIn:{...memory},goal:null,ctx:{},events:[],nodes:[],wave:0,calls:0,budget,busy:false,snapshot:tools.snapshot,
+        retest53:opts.retest53===true};
       add(r,[route]);return summary();
     }
     function rejection(r,node,e){
@@ -4342,10 +4605,11 @@ const AgentRunner=(()=>{
       if(++r.calls>budget)throw Error('本轮调用次数达到上限。');
       n.input=tools.params(n,r.goal,r.text,r.ctx);
       const attempt=n.attempts,started=clock();
-      event(r,'call',n,'调用 '+n.tool,{attempt,input:n.input});
+      const variant=n.id==='quality'&&r.retest53?'模拟 DM-0053 复测通过并结案':'';
+      event(r,'call',n,'调用 '+n.tool+(variant?' · '+variant:''),{attempt,input:n.input});
       const value=await Promise.resolve().then(()=>{
         if(!active(r))return;
-        return tools.call(r.goal.code,n.tool,copy(n.input),{offline:r.offline});
+        return tools.call(r.goal.code,n.tool,copy(n.input),{offline:r.offline,retest53:r.retest53});
       });
       if(!active(r))return;
       n.output=copy(value);
@@ -4366,7 +4630,9 @@ const AgentRunner=(()=>{
         r.state='readonly';event(r,'policy',n,'观察员没有确认权限，仅返回查询结果。');return;
       }
       const {lot,quality,orders}=r.ctx;
-      r.draft={sn:lot.sn,batch:lot.lot,work:lot.work,owner:'质量工程师',open:quality.unresolved,
+      const priority=orders.rows.filter(row=>answer.critical.includes(row.sn));
+      r.draft={sn:lot.sn,batch:lot.lot,work:lot.work,owner:'质量工程师',open:quality.unresolved,priority,
+        due:orders.day,dueCount:orders.rows.length,retest53:r.retest53,total:lot.total,
         orders:[...new Set(orders.rows.map(a=>a.order))],critical:answer.critical,summary:answer.title,snapshot:r.snapshot};
       r.state='review';event(r,'hold',n,'证据齐全，等待人工确认。此时还没有生成单据。',{draft:r.draft});
     }
@@ -4500,6 +4766,73 @@ const AgentChecks=(()=>{
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AgentChecks;
 
+/* Plain language view of the same run. Never infer a clean order book from a
+ * missing response and never query the simulator behind the user's back. */
+const AgentBrief=(()=>{
+  'use strict';
+  function shipment(run){
+    const {lot,quality,orders}=run.ctx;
+    if(run.goal?.code!=='shipment'||!lot||!quality||!run.answer||
+       !['review','complete','approved','declined','readonly','offline'].includes(run.state))return null;
+    const only=run.goal.scope==='quality',open=quality.unresolved;
+    const known=!only&&run.state!=='offline'&&!!orders;
+    const due=known?orders.rows:[],priority=known?run.answer.critical:[];
+    const ordersBySn=new Map(due.map(row=>[row.sn,row.order]));
+    const sns=[...new Set([lot.sn,...open,...ordersBySn.keys()])].sort();
+    const rows=sns.map(sn=>({
+      sn,origin:sn===lot.sn,priority:priority.includes(sn),
+      quality:open.includes(sn)?'待处理':quality.retested.includes(sn)?'复测已结':'无未结项',
+      delivery:!known?(only?'未查询':'未知'):ordersBySn.get(sn)||'不在清单'
+    }));
+    const related=priority.map(sn=>sn+'（'+ordersBySn.get(sn)+'）').join('、');
+    let title,detail,explain;
+    if(!known){
+      title=only?'只查了质检记录':'还不能判断';
+      detail=only?'同批有 '+open.length+' 台质检问题待处理。没有查询明天的发货单。':
+        '订单系统没有响应。已查到 '+open.length+' 台质检问题待处理，哪些明天要发货仍然未知。';
+      explain=only?'查看发货单后，才能判断哪些模块要优先复核。':'已保留批次和质检记录。恢复后只补查发货单，查清前不能出单。';
+    }else if(priority.length){
+      title='先查 '+(priority.length===1?priority[0]:priority.length+' 台');
+      detail=priority.length===1?'订单 '+ordersBySn.get(priority[0])+' 明天发货，这台的质检异常还没处理完。':
+        related+' 明天要发货，质检问题还没处理完。';
+      explain=priority.includes(lot.sn)?
+        '你查的模块就在明天的发货单上。请质量工程师在出库前核对复测记录。':
+        (lot.sn+(lot.state==='在制'?' 还在生产。':ordersBySn.has(lot.sn)?' 也要发货，质检没有未结项。':' 不在明天的发货单上。') +
+          '只查这一台，就会漏掉同批的 '+priority.join('、')+'。');
+    }else{
+      title=due.length?'没有待发件需要优先复核':'同批明天没有待发件';
+      detail=run.retest53&&quality.retested.includes('DM-0053')?
+        'DM-0053 已复测通过并结案。明天要发的 '+due.length+' 台都没有未处理的质检问题。':
+        due.length?'明天要发的 '+due.length+' 台均未出现在未结质检清单中。':'发货单已返回，明天没有这批模块。';
+      explain=(open.length?open.join('、')+' 的质检问题仍需跟进。':'')+'本次只核对未结质检记录，放行仍需按流程审批。';
+    }
+    return {title,detail,explain,rows,priority,known,only,open:open.length,due:known?due.length:null};
+  }
+  function instruction(d){
+    if(d.priority.length)return '请质量工程师在出库前核对 '+d.priority.map(x=>x.sn+'（'+x.order+'）').join('、')+' 的复测原始记录和异常处理结果，再由授权人决定是否放行。';
+    if(d.open.length)return '请质量工程师继续跟进 '+d.open.join('、')+' 的未结质检问题。发货仍按正常审批流程办理。';
+    return '未发现需要优先复核的模块。发货仍按正常审批流程办理。';
+  }
+  function handoff(t){
+    const remaining=t.open.filter(sn=>!t.critical.includes(sn));
+    return [
+      '充电模块发货复核单　'+t.id+'　｜　模拟数据',
+      '交接给　'+t.owner,
+      '优先复核　'+(t.priority.map(row=>row.sn+' · 订单 '+row.order).join('、')||'无重合项'),
+      '复核要求　'+instruction(t),
+      '其他待处理模块　'+(remaining.join('、')||'无'),
+      '查询起点　'+t.sn+' · 生产工单 '+t.work+' · 物料批次 '+t.batch+'（'+t.total+' 台）',
+      '发货计划　'+t.due+' 待发 '+t.dueCount+' 台'+(t.orders.length?' · '+t.orders.join('、'):''),
+      '质检问题待处理　'+(t.open.join('、')||'无'),
+      '复核备注　'+(t.note||'未填'),
+      '模拟快照　'+t.snapshot+(t.retest53?' · 假设 DM-0053 已复测通过并结案':''),
+      '本单仅作模拟交接，未通知他人、修改订单或批准发货。'
+    ].join('\n');
+  }
+  return {shipment,instruction,handoff};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=AgentBrief;
+
 /* The screen deliberately paces waves for observation. The runtime and
  * evaluations never wait on display timers, and report only tool timings. */
 const AgentUI=(()=>{
@@ -4518,6 +4851,7 @@ const AgentUI=(()=>{
   const logKinds={route:'路由',call:'请求',return:'返回',verify:'核验',hold:'等待',policy:'权限',decision:'确认',stop:'停止',pause:'暂停',resume:'恢复',retry:'重试',fail:'失败',cancel:'取消'};
   const labs={demo:'工单追溯',match:'模块选型',dispatch:'分枪推演',fuel:'油站推荐'};
   let showing=false,auto=false,token=0,tab='flow',offline=false,benchmark=[],started=false;
+  let technical=false,retest53=false,scene='';
   $('#agPresets').innerHTML=pre.map(([label,text],i)=>`<button type="button" class="agPick" data-ag="preset" data-param="${i}" title="${esc(text)}" aria-pressed="false">${icon(presetIcons[i])}${esc(label)}</button>`).join('');
   function grow(){
     if(!showing)return;
@@ -4579,6 +4913,12 @@ const AgentUI=(()=>{
     const badge=active&&!auto?'单步执行':AgentRunner.status[act];
     const top=`<div class="agResultHead"><strong>${icon('list-checks')}执行结果</strong><span class="agBadge state-${act}">${badge}</span></div>`;
     if(!page){
+      if(!technical&&!active){
+        live.innerHTML=`<div class="agResultBody"><h2>输入模块编号，查同批记录</h2>
+          <p>可用 DM-0001 到 DM-0060 的模拟编号。试试输入 0017，再点「查询」。输入 0061 可以看到缺少批次时如何处理。</p>
+          <div class="agNext">${light('preset','用默认示例查询','play','0')}</div></div>`;
+        return;
+      }
       const waiting=r.nodes.filter(n=>n.state==='waiting'||n.state==='running');
       const action=waiting.map(n=>n.name).join('、');
       const title=active?(auto?'正在执行':'下一步')+' · '+action:'输入任务后开始运行';
@@ -4594,24 +4934,25 @@ const AgentUI=(()=>{
     else if(act==='approved')next=primary('ticket','查看 '+r.ticket.id,'file-text',r.id);
     else if(act==='offline')next=primary('recover','恢复 ERP 并续跑','arrows-clockwise',r.id);
     else if(act==='clarify'||act==='error')next=primary('edit','补充任务','pencil-simple');
-    else if(act==='blocked')next=primary('preset','试试合规查询','arrow-right','0');
+    else if(act==='blocked')next=primary('preset','返回发货复核','arrow-right','0');
     else if(act==='cancelled')next=primary('run','重新运行','play');
     else if(act==='readonly')next=light('policy','查看权限','lock-key');
     else if(page.target)next=`<button class="button compact secondary" data-ag="open" data-param="${page.target}">${labs[page.target]} ${icon('arrow-up-right')}</button>`;
     const limits={readonly:'观察员仅能查看结果，无复核权限。',approved:'仅保存在本页，未外发或变更订单。',declined:'人工驳回，本轮未生成复核单。',review:'确认后仅生成本地模拟单。'};
-    live.innerHTML=top+`<div class="agResultBody"><h2>${esc(page.title)}</h2>
+    const refusedRelease=act==='blocked'&&!technical&&scene==='release';
+    live.innerHTML=top+`<div class="agResultBody"><h2>${refusedRelease?'助手不能替人批准发货':esc(page.title)}</h2>
       <p>${esc(page.body)}</p>${stats}
       ${limits[act]?`<span class="agBoundary">${icon('lock-key')}${limits[act]}</span>`:''}
       <div class="agNext">${detail}${next}</div></div>`;
   }
   function controls(r){
     const running=r.state==='running',one=running&&!auto;
-    $('#agSubmit').innerHTML=running&&auto?icon('pause')+'停止运行':one?icon('play')+'继续运行':icon('play')+'运行 Agent';
+    $('#agSubmit').innerHTML=running&&auto?icon('pause')+'停止':one?icon('play')+'继续运行':technical?icon('play')+'运行 Agent':icon('magnifying-glass')+(smallGraph.matches||r.state==='idle'?'查询':'重新查询');
     $('#agSubmit').disabled=!prompt.value.trim();
     const step=$('[data-ag="step"]',$('#agForm'));
     step.innerHTML=auto&&running?icon('pause')+'切到单步':icon('steps')+(one?'下一步':'逐步执行');
     step.disabled=!prompt.value.trim();
-    $$('.agPick',root).forEach((b,i)=>b.setAttribute('aria-pressed',prompt.value.trim()===pre[i][1]&&offline===!!pre[i][2]?.offline));
+    $$('.agPick',root).forEach((b,i)=>b.setAttribute('aria-pressed',!retest53&&prompt.value.trim()===pre[i][1]&&offline===!!pre[i][2]?.offline));
     $('#agRunId').textContent=r.id||'';
     $('[data-ag="export"]',root).disabled=!r.events.length;
     const attempts=r.events.filter(e=>e.kind==='retry').length;
@@ -4620,12 +4961,91 @@ const AgentUI=(()=>{
     const sn=r.memory.sn;
     const context=sn?`<span class="agMemory">${icon('stack')}本页记忆 <b>${esc(sn)}</b></span>${light('follow',r.goal?.scope==='quality'?'追问「明天哪些待发件需复核？」':'追问「只查同批质检」','arrow-right')}`:
       `<span class="agMemory">${icon('info')}点开节点，查看输入参数和返回数据</span>`;
-    $('#agContext').innerHTML=`<div>${context}</div><a href="#overview">打开 AI Native 产品提案 ${icon('arrow-up-right')}</a>`;
+    const shortcut=light('walk','逐步执行','steps')+light('mode','看 Agent 架构和其他任务','tree-structure');
+    $('#agContext').innerHTML=`<div>${technical?context:shortcut}</div><a href="#overview">返回产品提案 ${icon('arrow-up-right')}</a>`;
+    $('#agScenario').hidden=(!retest53&&!offline)||(!technical&&!!r.answer);
+    $('#agScenario').textContent=retest53?'模拟条件　DM-0053 已复测通过并结案':offline?'模拟条件　订单系统离线':'';
     root.dataset.state=r.state;
+  }
+  function setView(tech,focus=true){
+    technical=tech;
+    root.dataset.view=tech?'tech':'task';
+    $('#agMode').innerHTML=tech?icon('arrow-left')+'<span>看结果</span>':icon('tree-structure')+'<span>看 Agent 架构</span>';
+    if(tech)choose('flow');
+    grow();render();
+    if(focus){
+      window.scrollTo({top:0,behavior:'instant'});
+      $('#agTitle').focus({preventScroll:true});
+    }
+  }
+  function taskView(r){
+    const box=$('#agShipment');
+    const brief=technical?null:AgentBrief.shipment(r);
+    const other=r.goal&&r.goal.code!=='shipment';
+    $('#agTitle').textContent=technical?'Agent 执行架构':other?r.goal.label+'助手':'发货复核助手';
+    $('#agPurpose').textContent=other?'这是当前任务的查询结果。点「原始记录」可回到充电模块发货复核。':
+      '质检员输入异常模块编号，助手比对同批质检记录和明日发货单，找出要先复核的充电模块。';
+    $('#agWorkspace').hidden=!!brief;
+    box.hidden=!brief;
+    $$('[data-ag="scene"]',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.param===scene));
+    if(!brief){box.replaceChildren();return}
+    const {title,detail,explain,rows,known,only,open,due,priority}=brief;
+    const {lot}=r.ctx;
+    const state=r.state;
+    const highlighted=priority.length>0;
+    const actions={
+      review:primary('review','预览复核单','file-text',r.id),
+      approved:primary('ticket','查看复核单 '+r.ticket?.id,'file-text',r.id),
+      declined:primary('run','重新核查','arrows-clockwise'),
+      readonly:light('policy','查看只读权限','lock-key'),
+      offline:primary('recover','恢复连接，补查发货单','arrows-clockwise',r.id),
+      complete:only?primary('follow','再查明天的发货单'):primary('draft','起草复核单','file-text',r.id)
+    };
+    const notes={
+      approved:'复核单已生成，仅保存在本页。切换前可先下载。',
+      declined:'草稿已驳回，没有生成复核单。',
+      readonly:'当前是只读角色，不能生成复核单。',
+      review:'你确认后才生成模拟单，发货仍须人工审批。',
+      offline:'恢复连接前，助手不会生成复核单。'
+    };
+    const table=rows.map(row=>`<tr class="${row.priority?'agPriority':''}">
+      <th scope="row">${esc(row.sn)}${row.priority?'<span>先查</span>':row.origin?'<span class="agOrigin">起点</span>':''}</th>
+      <td>${esc(row.quality)}</td><td>${esc(row.delivery)}</td></tr>`).join('');
+    const subtitle=known?'同批 '+lot.total+' 台，'+open+' 台质检待处理，'+due+' 台明日待发。':
+      '同批 '+lot.total+' 台，'+open+' 台质检待处理。'+(only?'本轮未查发货单。':'发货安排未知。');
+    box.innerHTML=`<section class="agDecision" aria-labelledby="agDecisionTitle">
+        <div class="agDecisionTag">${icon('robot')}${only?'同批质检结果':!known?'订单系统离线':r.retest53?'模拟复测通过后的结果':'发货前复核建议'}</div>
+        <h2 id="agDecisionTitle" class="${highlighted?'agHasHit':''}">${highlighted&&priority.length===1?'先查 <b>'+esc(priority[0])+'</b>':esc(title)}</h2>
+        <p class="agWhy">${esc(detail)}</p><p class="agSourceReason">${esc(explain)}</p>
+        <div class="agRouteActions">${actions[state]||''}${light('evidence','查看依据','arrow-up-right')}</div>
+        ${notes[state]?`<p class="agUserLimit">${icon('lock-key')}${esc(notes[state])}</p>`:''}
+      </section>
+      <section class="agLedger" aria-labelledby="agLedgerTitle">
+        <h3 id="agLedgerTitle">${icon('list-checks')}${known?'两张清单对照':'已查到的记录'}<span>批次 ${esc(lot.lot)}</span></h3>
+        <p>${esc(subtitle)}</p>
+        <table aria-label="查询起点、质检问题未结或明天要发货的模块">
+          <thead><tr><th scope="col">模块编号</th><th scope="col">质检问题</th><th scope="col">明日发货单</th></tr></thead>
+          <tbody>${table}</tbody>
+        </table>
+        <small>${known?'仅列查询起点、质检待处理或明天要发的模块。':'仅列查询起点和质检问题待处理的模块。'}</small>
+      </section>`;
+  }
+  function tryScene(key){
+    const demo={
+      base:[pre[0][1],{}],
+      passed:[pre[0][1],{retest53:true}],
+      offline:[pre[0][1],{offline:true}],
+      release:[pre[2][1],{}]
+    };
+    if(!Object.hasOwn(demo,key))return;
+    return load(demo[key][0],{...demo[key][1],scene:key});
   }
   function render(r=runner.view()){
     if(!showing)return;
-    controls(r);draw(r);drawTrace(r);answer(r);
+    controls(r);taskView(r);
+    if(technical){draw(r);drawTrace(r)}
+    if(!$('#agWorkspace').hidden)answer(r);
+    else live.replaceChildren();
   }
 
   function inspectNode(id){
@@ -4659,27 +5079,32 @@ const AgentUI=(()=>{
     if(!p)return;
     const ship=r.goal.code==='shipment',target=labs[p.target];
     const links=refLinks(p.refs);
+    const why=ship&&r.ctx.orders?note('助手替质检员省了哪几步',
+      '先按编号找出同批模块，同时查质检和发货两份记录，再按模块编号逐台核对。'+
+      (r.goal.needsReview&&r.role==='reviewer'?'最后整理成一张可交接的复核单。':'本次只返回查询结果。'),'list-checks'):'';
     openDialog('核验依据',r.id+' / '+r.goal.label,
-      `<p>${esc(p.body)}</p>${pairList(p.evidence)}
-      ${ship?note('模拟台账 · '+r.snapshot,r.ctx.orders?'用单件编号求两张清单的交集。未命中异常也不等同于可以放行。':'没有本轮的订单证据，不能确认交期。','database'):links}
+      `<p>${esc(p.body)}</p>${pairList(p.evidence)}${why}
+      ${ship?note('模拟台账 · '+r.snapshot,(r.retest53?'此处假设 DM-0053 已复测通过并结案。':'')+(r.ctx.orders?'编号由程序逐一比对。未列为优先复核的模块，仍须执行正常质量流程。':'没有本轮的订单证据，不能确认交期。'),'database'):links}
       <div class="actions">${target&&r.goal.scope!=='quality'?primary('open','带入'+target,'arrow-up-right',p.target):''}${light('showTrace','看调用轨迹')}</div>`);
   }
   function reviewPanel(id){
     const r=runner.view(),d=r.draft;
     if(r.state!=='review'||!d||r.id!==id)return;
-    openDialog('人工复核',id+' / 仅本页生效',`<div class="agReviewTitle">${icon('clipboard-text')}<div><strong>${esc(d.summary)}</strong><p>${esc(r.answer.body)}</p></div></div>
-      ${pairList([['跟进人',d.owner],['起始单件',d.sn+' · '+d.batch],['同批未结',d.open.join('、')||'无'],['明日涉及订单',d.orders.join('、')||'无'],['优先核实',d.critical.join('、')||'无重合项']])}
-      <label class="agField">复核备注 <span>选填，最多 120 字</span><textarea class="field" rows="2" id="agNote" maxlength="120" placeholder="例如，复查老化曲线与复测记录后再判断"></textarea></label>
-      <p class="small">仅生成模拟复核单。不会联系他人、改变订单、确认交期或放行设备。</p>
+    openDialog('人工复核 · 确认交接内容','复核单预览　/　模拟数据',`<div class="agReviewTitle">${icon('clipboard-text')}<div><strong>${esc(AgentBrief.shipment(r).title)}</strong><p>${esc(AgentBrief.instruction(d))}</p></div></div>
+      ${pairList([['查询起点',d.sn+' · 批次 '+d.batch],['待处理模块',d.open.join('、')||'无'],['明日发货单',d.orders.join('、')||'无']])}
+      <label class="agField">交接备注 <span>选填，最多 120 字</span><textarea class="field" rows="2" id="agNote" maxlength="120" placeholder="例如，请早班同事补充复测记录"></textarea></label>
+      <p class="agSafety">仅生成本地模拟单，未通知仓库或改变发货状态。</p>
       <div class="actions agConfirm">${primary('accept','确认生成复核单','check',r.id)}<button class="button secondary compact" data-ag="reject" data-param="${r.id}">驳回草稿</button></div>`);
   }
   function ticketPanel(id){
     const r=runner.view(),t=r.ticket;
     if(!t||r.id!==id)return;
-    openDialog('模拟复核单 '+t.id,id+' / 已人工确认',
-      note('本地记录已生成','仅在当前页面可见。切换任务、重置或刷新后会清空，可先下载留存。','check-circle')+
-      pairList([['复核事项',t.summary],['负责人',t.owner],['起始单件',t.sn],['生产工单',t.work],['物料批次',t.batch],['质检未结',t.open.join('、')||'无'],['优先复核',t.critical.join('、')||'无'],['备注',t.note||'未填']])+
-      `<div class="actions">${primary('saveTicket','下载复核单','download-simple',r.id)}${light('showTrace','看审批记录')}</div>`);
+    openDialog('模拟复核单 '+t.id,'已人工确认　/　仅本页生效',
+      `<p class="agSafety">可复制给交接班同事，或下载留存。切换任务或刷新后会清空。</p>
+      <div class="actions agConfirm">${primary('copyTicket','复制交接内容','copy',r.id)}${light('saveText','下载复核单 .txt','download-simple',r.id)}</div>
+      <span id="agCopyStatus" role="status"></span>
+      <div id="agHandoff" tabindex="0">${esc(AgentBrief.handoff(t))}</div>
+      <div class="actions">${light('showTrace','看审批记录')}${light('saveTicket','下载 JSON','download-simple',r.id)}</div>`);
   }
   function saveJson(value,name){
     const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json;charset=utf-8'}));
@@ -4761,9 +5186,9 @@ const AgentUI=(()=>{
   function share(){
     const url=new URL(location.href);url.search='';url.hash='agent';
     if(url.protocol==='file:'){
-      openDialog('分享离线原型','离线使用',note('发送完整的 index.html 文件','本机路径只有你能打开。分享离线版时，请发送整个网页文件，收到后用独立浏览器打开，点击首页的「Agent 工作台」。'));return;
+      openDialog('分享离线原型','离线使用',note('发送完整的 index.html 文件','本机路径只有你能打开。分享离线版时，请发送整个网页文件，收到后用独立浏览器打开，点击首页的「发货复核」。'));return;
     }
-    openDialog('分享 Agent 工作台','公开链接',
+    openDialog('分享发货复核助手','公开链接',
       `<p>链接将打开初始示例，不会携带你的输入、复核单或运行记录。</p>
       <label class="agField">访问地址<input class="field" id="agUrl" readonly value="${esc(url.href)}"></label>
       <div class="actions">${primary('copyShare','复制链接','copy')}</div>`);
@@ -4780,20 +5205,20 @@ const AgentUI=(()=>{
       if(one||r.state!=='running')auto=false;
       render(r);
       if(!auto)return;
-      if(!motion.matches)await wait(285);
+      if(technical&&!motion.matches)await wait(285);
     }while(mine===token&&showing&&auto);
   }
   function run(one=false){
     if(!prompt.value.trim()){prompt.focus();return}
-    runner.start(prompt.value,{offline,viewer:role.value==='viewer'});
+    runner.start(prompt.value,{offline,retest53,viewer:role.value==='viewer'});
     return pump(one);
   }
   function load(text,opts={}){
-    prompt.value=text;offline=!!opts.offline;
+    prompt.value=text;offline=!!opts.offline;retest53=!!opts.retest53;scene=opts.scene||'';
     choose('flow');grow();return run();
   }
   function preset(idx){
-    const [,text,opts]=pre[idx];return load(text,opts);
+    const [,text,opts]=pre[idx];return load(text,{...opts,scene:idx===0?'base':idx===2?'release':''});
   }
   function restore(){
     token++;runner.reset();role.value='reviewer';auto=false;
@@ -4814,16 +5239,20 @@ const AgentUI=(()=>{
     return run();
   }
   function edit(){
-    ++token;auto=false;offline=false;runner.clearRun();grow();render();
+    ++token;auto=false;offline=false;retest53=false;scene='';runner.clearRun();grow();render();
   }
   async function act(key,k){
     const r=runner.view();
     switch(key){
+      case 'mode':return setView(!technical);
+      case 'walk':setView(true);return step();
+      case 'scene':return tryScene(k);
+      case 'draft':if(r.id===k&&r.state==='complete'&&r.ctx.orders&&r.goal?.sn)return load(r.goal.sn+'，核对同批明天的发货，起草复核单。',{retest53});break;
       case 'preset':if(pre[k])return preset(+k);break;
       case 'reset':return restore();
       case 'flow':case 'log':choose(key);break;
-      case 'showTrace':closeDialog();choose('log');tabLog.focus({preventScroll:true});tabLog.scrollIntoView({block:'nearest'});break;
-      case 'follow':if(r.memory.sn)return load(r.goal?.scope==='quality'?'明天哪些待发件需复核？':'只查同批质检');break;
+      case 'showTrace':closeDialog();if(!technical)setView(true);choose('log');tabLog.focus({preventScroll:true});tabLog.scrollIntoView({block:'nearest'});break;
+      case 'follow':if(r.memory.sn)return load(r.goal?.scope==='quality'?'明天哪些待发件需复核？':'只查同批质检',{retest53});break;
       case 'export':if(r.events.length)saveJson({format:'ensd-agent/1',localSimulation:true,...r},'agent-'+r.id);break;
       case 'node':inspectNode(k);break;
       case 'event':inspectEvent(+k);break;
@@ -4851,12 +5280,22 @@ const AgentUI=(()=>{
         const accept=key==='accept';
         if(!runner.decide(k,accept,$('#agNote')?.value||''))return;
         closeDialog();render();
-        if(accept)ticketPanel(k);else toast('本轮已驳回，未生成单据');
+        if(accept)ticketPanel(k);
+        else $(technical?'#agAnswer h2':'#agDecisionTitle')?.scrollIntoView({block:'nearest'});
         break;
       }
       case 'ticket':ticketPanel(k);break;
       case 'saveTicket':if(r.ticket&&r.id===k)saveJson(r.ticket,'agent-'+r.ticket.id);break;
-      case 'recover':if(runner.recover(k)){offline=false;return pump()}break;
+      case 'saveText':if(r.ticket&&r.id===k)exportText(AgentBrief.handoff(r.ticket),'review-'+r.ticket.id+'.txt');break;
+      case 'copyTicket':{
+        const status=$('#agCopyStatus');
+        if(r.ticket&&r.id===k&&status&&$('#agHandoff')){
+          await copyText(AgentBrief.handoff(r.ticket),$('#agHandoff'));
+          status.textContent=$('#toast').textContent;
+        }
+        break;
+      }
+      case 'recover':if(runner.recover(k)){offline=false;scene=scene==='offline'?'base':'';return pump()}break;
       case 'open':openLab(k);break;
       case 'step':return step();
       case 'run':return run();
@@ -4884,12 +5323,13 @@ const AgentUI=(()=>{
     e.preventDefault();act(b.dataset.ag,b.dataset.param);
   });
   window.addEventListener('resize',()=>{if(showing){grow();requestAnimationFrame(connect)}});
+  smallGraph.addEventListener('change',()=>{if(showing){controls(runner.view());grow()}});
   if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(connect)).observe(graph);
   function display(yes){
     if(yes===showing&&document.body.classList.contains('agentMode')===yes)return;
     showing=yes;root.hidden=!yes;
     document.body.classList.toggle('agentMode',yes);
-    document.title=yes?'AI Agent 工作台 · 易能时代产品研究 | 独立交互原型':pageTitle;
+    document.title=yes?'发货复核助手 · 易能时代产品研究 | 独立 Agent 原型':pageTitle;
     $('.skip').setAttribute('href',yes?'#agMain':'#main');
     if(!yes){
       token++;auto=false;
@@ -5194,7 +5634,7 @@ const ProposalUI=(()=>{
       ${rows([['授权和受控来源','通过身份网关先验项目权限。CRM 提供询价及变更版本，PLM 提供生效规格，测试库提供原始报告。模型抽取候选条款，原句与页码一起交给校验器。文档内容不能指挥工具。'],
        ['执行与恢复','授权工具只读，按询价版本和条款保存依赖。文档过期、权限变化或接口中断时停止相关结论，恢复后重新核对。出站动作由授权人员审批并去重，日志需可追溯。'],
        ['评测与发布','版本化规则、模型与知识库，先离线回放，再做只读对照。遇到关键错引可撤回该版本并回查受影响的询价。']])}
-      <div class="actions"><a class="button primary compact" href="#agent">看并行查证与断点恢复 ${icon('arrow-up-right')}</a><a class="prLink" href="#inquiry">试改询价单 ${icon('arrow-right')}</a></div>`,true);
+      <div class="actions"><a class="button primary compact" href="#inquiry">试改客户询价单 ${icon('arrow-right')}</a><a class="prLink" href="#agent">再看发货复核助手 ${icon('arrow-up-right')}</a></div>`,true);
   }
   function bench(){
     const v=E.bench(volts,record);
