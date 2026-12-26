@@ -2549,6 +2549,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 @media(max-width:550px){#rdTitle span{display:block}#rd #rdLead{display:grid;grid-template-columns:auto auto;justify-content:start}#rdLead span:nth-child(3):before{display:none}}
 @media(max-width:359px){#rdTitle{font-size:20px;line-height:28px}#rd #rdLead{font-size:13px}}
 @media(max-width:379px){#rdShortcuts button{gap:4px;padding-inline:4px}}
+.rdLearn{margin:20px 0;padding:16px;background:#f3f7ff;border-radius:12px}
+.rdModal .rdLearn h4{font-size:16px;line-height:1.55;margin-bottom:8px}
+.rdRanks{font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+.rdRanks>div{display:grid;align-items:center;grid-template-columns:1fr 1fr .65fr;gap:6px;padding:7px 0;border-bottom:1px solid #d8e3f4}
+.rdRanks>div>*:last-child{text-align:right}
+.rdRanks>div:first-child{font-size:14px;color:#566a89}
+.rdRanks>div:last-child{font-weight:600;color:#184fc8}
+.rdModal .rdLearn p{margin-top:12px;font-size:14px;line-height:1.6;color:#435877}
+@media(max-width:500px){.rdLearn{padding:12px}.rdRanks>div{grid-template-columns:1fr 1.2fr .7fr;font-size:13px}.rdRanks>div:first-child{font-size:12px}}
 
 #printDeck{display:none}
 @media print{
@@ -6847,14 +6856,26 @@ const RescueRunner=(()=>{
         log('check',{tool:'policy.verify',summary:'独立核对 '+p.parts.length+' 台替补的批次、版本、质检、库存、总运费和装车时间。',output:p});
         if(mode==='sales'||mode==='explain'){
           const summary=mode==='sales'?sales(view()):explain(view());
-          // Retain the checked wording even when a model rewrites the draft.
+          // Keep the original wording along with both evidence-based options.
           turn.verifiedSummary=summary;
           if(driver.compose){
-            turn.pending=['根据已核验记录起草答复'];progress();
-            const draft=await driver.compose({kind:'compose',request:turn.request,goal:g,choices:[],facts:[summary]});
+            turn.pending=['从两版已核验的表述中选一版'];progress();
+            const sentences=summary.split('。').filter(Boolean);
+            const focus=mode==='sales'?[
+              sentences[1]+'，替换及发货仍需质量和仓储人员确认，暂不承诺发运',sentences[0]
+            ]:[sentences[1],sentences[0],...sentences.slice(2)];
+            const choices=[{key:'original',label:summary},{key:'focus',label:focus.join('。')+'。'}];
+            // The checked plan remains useful when optional rephrasing times out.
+            // Cancellation or a newer turn still takes precedence over this result.
+            let draft;
+            try{
+              const selected=await driver.compose({kind:'compose',request:turn.request,goal:g,choices:copy(choices),facts:[summary]});
+              draft=choices.find(c=>c.key===selected)?.label??null;
+            }catch{draft=null}
             if(!valid())return view();
             const safe=checkDraft(draft,summary);
-            log('draft',{model:turn.engine,summary:safe?'模型草稿通过数字与承诺检查。':'模型草稿未通过检查，保留核验口径。'});
+            const result=safe?'模型选用的表述通过数字与承诺检查。':draft==null?'模型选择未完成，保留已核验记录。':'所选表述未通过检查，保留已核验记录。';
+            log('draft',{model:turn.engine,summary:result,choice:safe?choices.find(c=>c.label===draft).key:null});
             if(safe)turn.answer=draft;
           }
           turn.pending=[];turn.answer=turn.answer||summary;
@@ -7024,7 +7045,7 @@ const RescueUI=(()=>{
     controller=new AbortController();
     const signal=controller.signal;
     async function call(data){
-      const timer=setTimeout(()=>{if(signal===controller.signal)controller.abort()},26000);
+      const timer=setTimeout(()=>{if(signal===controller.signal)controller.abort()},data.kind==='compose'?18000:26000);
       try{
         const resp=await fetch('/choose',{method:'POST',signal,credentials:'omit',redirect:'error',
           headers:{'Content-Type':'application/json','X-Local-Session':document.body.dataset.mlx},body:JSON.stringify(data)});
@@ -7065,7 +7086,7 @@ const RescueUI=(()=>{
       <dl class="rxFacts">${amount('预计齐套',clock(p.at))}${amount('合计运费',money(p))}${amount('距装车还剩',time(600-p.at))}</dl>
       ${note(msg)}`;
     const original=t.verifiedSummary&&t.verifiedSummary!==t.answer?' <details><summary>核对原始事实</summary><p>'+esc(t.verifiedSummary)+'</p></details>':'';
-    const answer=t.answer?`<div class="rxAnswer"><b>${t.mode==='sales'?'销售沟通草稿':'选仓依据'} · ${t.entries.find(x=>x.kind==='draft')?.summary.includes('通过数字')?'模型起草，待核对':'已核验记录整理'}</b><p id="rxCopySource" tabindex="-1">${esc(t.answer)}</p>${original}${t.mode==='sales'?button('copy','复制草稿','copy'):''}</div>`:'';
+    const answer=t.answer?`<div class="rxAnswer"><b>${t.mode==='sales'?'销售沟通草稿':'选仓依据'} · ${t.entries.find(x=>x.kind==='draft')?.summary.includes('通过数字')?'模型选句，待核对':'已核验记录整理'}</b><p id="rxCopySource" tabindex="-1">${esc(t.answer)}</p>${original}${t.mode==='sales'?button('copy','复制草稿','copy'):''}</div>`:'';
     const action=receipt?button('receipt','查看预留单','receipt','button primary')+button('undo','撤销预留','arrow-counter-clockwise'):
       button('preview','核对并预留','arrow-right','button primary')+button('race','模拟这台被占用','arrows-clockwise','button secondary');
     return plan+answer+wrap(action);
@@ -7194,7 +7215,7 @@ const RescueUI=(()=>{
   }
   function arch(v){
     const m=d.model;
-    const desc=RescueDevice.ready()?'当前由浏览器内的 Qwen2.5 0.5B 在多个工具间做选择。显式约束、组合核算和草稿模板由程序负责。':useModel?'当前由这台电脑的 Qwen3 4B 解读目标，在多个可选工具之间选一步。销售回复与解释可由本机模型起草，供人复核。':
+    const desc=RescueDevice.ready()?'当前由浏览器内的 Qwen2.5 0.5B 在多个工具间做选择。显式约束、组合核算和草稿模板由程序负责。':useModel?'当前由这台电脑的 Qwen3 4B 解读目标，在多个可选工具之间选一步。销售回复与解释由程序按核验记录组织，模型选择表达顺序，再交人复核。':
       '当前是浏览器内的任务规划器。中文条件由规则提取，小型神经网络给可查备件排序。这里没有在线大模型，也不会发送输入。';
     const display=[
       ['1　记住订单和约束','把预算、时限、仓库和优先级分开记录。你改预算时，已核实的版本和质检不需要再查。'],
@@ -7527,7 +7548,21 @@ const RDOptimizer=(()=>{
     const choices=state==='search'?shortlist:state==='confirm'?[{key:retest.id,label:'独立复测 '+retest.id}]:[];
     return {state,winner,retest,remaining,ranked,choices,known};
   }
-  return {gp,cdf,rank,evidence,ok,plan};
+  // Audit a selection under today's constraints without letting the fitted
+  // model see the selected item's own measurement or any later evidence.
+  function learning(points,records,g,id){
+    const index=records.findIndex(m=>m.id===id&&m.run===1&&!m.history);
+    const count=records.filter(x=>x.history).length;
+    if(index<=count)return [];
+    return Array.from({length:index-count+1},(_,n)=>{
+      const prefix=records.slice(0,count+n),row=prefix.at(-1);
+      const ranked=rank(points,prefix,g),slot=ranked.findIndex(p=>p.id===id);
+      if(slot<0)return null;
+      const item=ranked[slot];
+      return {count:prefix.length,after:n?row.id+(row.run===2?' 复测':' 首测'):'原始记录',rank:slot+1,mean:item.eff.mean,score:item.score};
+    }).filter(Boolean);
+  }
+  return {gp,cdf,rank,evidence,ok,plan,learning};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RDOptimizer;
 
@@ -7860,7 +7895,7 @@ const RDView=(()=>{
       h=lead('推荐 '+win.id+' 进入复核','两次全程保持 80 kW。最低效率分别为 '+f(win.first.eta)+'% 和 '+f(win.second.eta)+'%，成本指数 '+win.cost+'。','pass');
       if(prior)h+=sub(prior.id+' 复测未通过，'+(prior.min<80?'最低 '+f(prior.min)+' kW':prior.eta<g.target?'最低效率 '+f(prior.eta)+'%':'成本超过上限')+'，已排除。','warn');
       else h+=sub('这是找到的可行解。其余组合未全部测完，不能断言最优。');
-      actions=go('review','核对两次结果','clipboard-text')+alt('why','为何选它');
+      actions=go('review','核对两次结果','clipboard-text')+alt('why','看选样依据');
     }else if(p.state==='budget'||p.state==='exhausted'){
       const budget=p.state==='budget';
       h=lead(budget?'次数用完，暂不推荐':'当前成本下没有可测项',p.retest?p.retest.id+' 只通过了首测，还差一次独立复测。':budget?'没有样机通过两次验证。未测组合仍可能有解。':'已测结果不满足目标，剩余组合超出成本上限。','warn');
@@ -8039,6 +8074,19 @@ const RDUI=(()=>{
       ['首测达标就强制复测','下一轮先复测同一组。两轮的 82 个采样都须保持 80 kW，效率不低于 '+pct(g.target)+'。工程师保留最终判断。']
     ])+(p.state==='search'?'<h3>下一轮的模型估计</h3>'+lines:'')+group(alt('compare','同预算对照','scales')+alt('architecture','运行原理','tree-structure')));
   }
+  function learning(){
+    const {plan:p,g,points,records}=view;
+    const id=p.winner?.id||p.retest?.id||records.filter(x=>!x.history&&x.run===1).at(-1)?.id;
+    if(!id)return '';
+    const path=O.learning(points,records,g,id);
+    if(path.length<2)return '';
+    const sample=records.find(m=>m.id===id&&m.run===1);
+    const row=m=>`<div><span>${esc(m.after)}</span><strong>${pct(m.mean)}</strong><span>第 ${m.rank} 位</span></div>`;
+    return `<div class="rdLearn"><h4>${esc(id)} 还没测时，模型的判断怎样变化？</h4>
+      <div class="rdRanks"><div><span>新读到的证据</span><span>预测最低效率</span><span>排序</span></div>
+      ${path.map(row).join('')}</div>
+      <p>按当前门槛逐步重算，预测时只用当时已知的曲线。${esc(id)} 自己的记录没有参与。之后首测的最低效率为 <b>${pct(sample.eta)}</b>。</p></div>`;
+  }
   function why(){
     const {g,plan:p,records}=view;
     const failed=records.filter(x=>x.run===2&&!O.ok(x,g));
@@ -8048,7 +8096,7 @@ const RDUI=(()=>{
       p.state==='budget'?'本批次预算已经耗尽。尚未验证的组合保留未知状态。':p.state==='exhausted'?'成本上限内已没有待测样机。':
       '从 '+p.ranked.length+' 组未测且成本合规的方案里，模型当前最推荐 '+p.choices[0]?.key+'。'+
       '预计最低效率 '+pct(p.ranked[0].eff.mean)+'，标准差 '+f(p.ranked[0].eff.sd)+' 个百分点。即使均值偏低，也值得探索不确定区域。';
-    modal('为什么这样选？',words('当前依据',explanation)+failed.map(m=>words(m.id+' 首测结论不能沿用',describe(m,g)+' '+V.feedback(view,m))).join('')+
+    modal('为什么这样选？',words('当前依据',explanation)+learning()+failed.map(m=>words(m.id+' 首测结论不能沿用',describe(m,g)+' '+V.feedback(view,m))).join('')+
       words('基线 A1',describe(records[0],g))+words('停止条件','只求在预算内找到一个双测合格候选。未测组合可能更好，本轮不宣称全局最优。')+
       group(alt('space','看选样方法','test-tube')+alt('trace','执行记录','list-checks')),scene(g));
   }
@@ -8077,7 +8125,7 @@ const RDUI=(()=>{
       return `<li><small>${z.no}　批号 / 温度　${z.batch} ℃　·　${esc(z.action||z.type)}</small><p>${esc(z.text)}</p>${detail}</li>`;
     }).join('');
     modal('执行记录',`<p>按最新事件在前展示。已打开 ${v.memories} 个工况，语言模型参与选样 ${n} 次。${v.work?'这是当前快照，重新打开可更新。':''}</p>
-      ${group(alt('download','导出 JSON','download-simple')+alt('architecture','Agent 架构','tree-structure'))}<ol class="rdLog">${logs}</ol>`,'实验事件 · 本页留存');
+      ${group(alt('download','导出 JSON','download-simple')+alt('architecture','Agent 架构','tree-structure')+(!v.work?alt('why','选样依据','lightbulb'):''))}<ol class="rdLog">${logs}</ol>`,'实验事件 · 本页留存');
   }
   function comparison(){
     const {gp,grid,n,finished}=session.compare();
